@@ -1,0 +1,25 @@
+### Health
+GET http://localhost:8080/api/health
+
+### CSRF token (save cookie from response)
+GET http://localhost:8080/api/csrf
+
+### Current GitHub user (requires browser session cookie)
+GET http://localhost:8080/api/me
+
+### GitHub repositories (requires browser session cookie)
+GET http://localhost:8080/api/github/repos
+
+### Connected repositories (requires browser session cookie)
+GET http://localhost:8080/api/repositories
+
+### Start repository clone (replace ID; POST requires session cookie and X-XSRF-TOKEN header)
+POST http://localhost:8080/api/repositories/REPLACE_GITHUB_REPO_ID/sync
+X-XSRF-TOKEN: REPLACE_WITH_CSRF_COOKIE_VALUE
+
+### Check repository status
+GET http://localhost:8080/api/repositories/REPLACE_GITHUB_REPO_ID/status
+
+### Start indexing (replace ID; POST requires session cookie and CSRF header)
+POST http://localhost:8080/api/repositories/REPLACE_GITHUB_REPO_ID/index
+X-XSRF-TOKEN: REPLACE_WITH_CSRF_COOKIE_VALUE

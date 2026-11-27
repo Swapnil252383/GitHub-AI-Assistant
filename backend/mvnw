@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -eu
+MAVEN_VERSION=3.9.11
+BASE="$HOME/.m2/wrapper/dists/apache-maven-$MAVEN_VERSION"
+if [ ! -x "$BASE/bin/mvn" ]; then
+  mkdir -p "$HOME/.m2/wrapper/dists"
+  TMP="${TMPDIR:-/tmp}/apache-maven-$MAVEN_VERSION-bin.zip"
+  curl -fsSL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MAVEN_VERSION/apache-maven-$MAVEN_VERSION-bin.zip" -o "$TMP"
+  unzip -q -o "$TMP" -d "$HOME/.m2/wrapper/dists"
+fi
+exec "$BASE/bin/mvn" "$@"
